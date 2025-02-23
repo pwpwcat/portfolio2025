@@ -1,0 +1,38 @@
+// 📱 メディアクエリ（レスポンシブ対応）
+@mixin media($breakpoint)
+  @if $breakpoint == xs
+    @media (max-width: 480px)
+      @content
+  @else if $breakpoint == sm
+    @media (max-width: 768px)
+      @content
+  @else if $breakpoint == md
+    @media (max-width: 1024px)
+      @content
+  @else if $breakpoint == lg
+    @media (max-width: 1280px)
+      @content
+  @else if $breakpoint == xl
+    @media (max-width: 1440px)
+      @content
+
+// 🎨 ボックスシャドウ
+@mixin box-shadow($level: 1)
+  @if $level == 1
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1)
+  @else if $level == 2
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15)
+  @else if $level == 3
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2)
+
+// 🏗️ フレックスボックス（中央揃え）
+@mixin flex-center
+  display: flex
+  justify-content: center
+  align-items: center
+
+// 🖼️ 画像をレスポンシブに
+@mixin img-responsive
+  max-width: 100%
+  height: auto
+  display: block
