@@ -15,8 +15,8 @@ export default defineConfig({
         preprocessorOptions: {
             sass: {
                 additionalData: `
-          @import "styles/variables.sass"
-          @import "styles/mixins.sass"
+          @use "styles/variables.sass"
+          @use "styles/mixins.sass"
         `,
             },
         },
