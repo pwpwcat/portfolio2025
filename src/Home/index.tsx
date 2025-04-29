@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
-import styles from './index.module.sass'
 import { Blog, Work } from '@/types/microcms'
+import { Link } from 'react-router-dom'
+import styles from './index.module.sass'
+import WorkList from '@/components/WorkList'
+import BlogList from '@/components/BlogList'
 
 export default function Home() {
     const [blogs, setBlogs] = useState<Blog[]>([])
@@ -41,26 +44,12 @@ export default function Home() {
 
             <section className={styles.blogSection}>
                 <h2>制作実績</h2>
-                <ul>
-                    {works.map((work) => (
-                        <li key={work.id}>
-                            {work.title}（
-                            {new Date(work.publishedAt).toLocaleDateString()})
-                        </li>
-                    ))}
-                </ul>
+                <WorkList works={works} />
             </section>
 
             <section className={styles.blogSection}>
                 <h2>最新のブログ記事</h2>
-                <ul>
-                    {blogs.map((blog) => (
-                        <li key={blog.id}>
-                            {blog.title}（
-                            {new Date(blog.publishedAt).toLocaleDateString()})
-                        </li>
-                    ))}
-                </ul>
+                <BlogList blogs={blogs} />
             </section>
         </div>
     )

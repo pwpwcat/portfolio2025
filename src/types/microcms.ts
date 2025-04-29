@@ -4,5 +4,5 @@ export type Work = {
     id: string
     title: string
     description: string
-    thumbnail?: { url: string }
+    thumb: { url: string }
 }

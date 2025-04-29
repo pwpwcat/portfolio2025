@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
-import { fetchMicroCMS } from '../lib/microcmsClient'
+import { client } from '@/lib/microcmsClient'
+import BlogList from '@/components/BlogList'
 
 type Blog = { id: string; title: string; publishedAt: string }
 
 export default function loadBlogs() {
     const [blogs, setBlogs] = useState<Blog[]>([])
     useEffect(() => {
-        const loadBlogs = async () => {
+        async function loadBlogs() {
             try {
-                const data = await fetchMicroCMS('blog')
+                const data = await client.getList<Blog>({ endpoint: 'blog' })
                 setBlogs(data.contents)
             } catch (error) {
-                console.error('Error fetching blogs:', error)
+                console.error(error)
             }
         }
         loadBlogs()
@@ -20,14 +21,7 @@ export default function loadBlogs() {
     return (
         <div>
             <h1>Blog</h1>
-            <ul>
-                {blogs.map((blog) => (
-                    <li key={blog.id}>
-                        <h2>{blog.title}</h2>
-                        <p>{new Date(blog.publishedAt).toLocaleDateString()}</p>
-                    </li>
-                ))}
-            </ul>
+            <BlogList blogs={blogs} />
         </div>
     )
 }
