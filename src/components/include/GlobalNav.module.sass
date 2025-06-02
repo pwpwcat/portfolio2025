@@ -1,0 +1,65 @@
+@use '@/styles/variables' as v
+@use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.navWrapper
+  position: relative
+
+.hamburger
+  display: flex
+  flex-direction: column
+  gap: 6px
+  background: none
+  border: none
+  padding: 24px 17px 18px 21px
+  cursor: pointer
+  position: fixed
+  bottom: 0
+  right: 0
+  background: v.$white
+  border-top: 2px solid v.$border-color
+  border-left: 2px solid v.$border-color
+  border-radius: 50% 0 0 0
+  z-index: 30
+
+  span
+    width: 28px
+    height: 3px
+    background-color: v.$border-color
+    border-radius: 100vmax
+    transition: transform 0.4s ease, opacity 0.8s ease
+
+  &.open
+    span:nth-child(1)
+      transform: rotate(45deg) translate(4px, 4px)
+
+    span:nth-child(2)
+      transform: rotate(-45deg) translate(4px, -4px)
+
+.nav
+  position: fixed
+  inset: 0
+  background-color: rgba(108, 108, 125, 0.7)
+  backdrop-filter: blur(6px)
+  display: flex
+  justify-content: center
+  align-items: center
+  opacity: 0
+  pointer-events: none
+  transition: opacity 0.4s ease
+  z-index: 20
+
+  ul
+    display: flex
+    flex-direction: column
+    gap: 2rem
+    padding: 16px 0
+    border-radius: 12px
+    a
+        color: v.$white
+        font-family: v.$font-title
+        font-size: 30px
+
+.open
+  opacity: 1
+  pointer-events: auto

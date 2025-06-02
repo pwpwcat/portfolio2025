@@ -10,12 +10,15 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@react-three/drei": "^10.1.2",
+        "@react-three/fiber": "^9.1.2",
         "@reduxjs/toolkit": "^2.5.1",
         "microcms-js-sdk": "^3.2.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "react-redux": "^9.2.0",
-        "react-router-dom": "^7.1.5"
+        "react-router-dom": "^7.1.5",
+        "three": "^0.177.0"
     },
     "devDependencies": {
         "@eslint/js": "^9.19.0",

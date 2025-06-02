@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
 import { Blog, Work } from '@/types/microcms'
-import { Link } from 'react-router-dom'
 import styles from './index.module.sass'
 import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'
+import CanvasContainer from '@/components/ThreeCat/CanvasContainer'
 
 export default function Home() {
     const [blogs, setBlogs] = useState<Blog[]>([])
@@ -39,18 +39,20 @@ export default function Home() {
     }, [])
 
     return (
-        <div className={styles.home}>
-            <h1>ようこそ！</h1>
+        <>
+            <CanvasContainer />
+            <div className={styles.home + ' fadeIn'}>
+                <h1>ようこそ！</h1>
+                <section className={styles.blogSection}>
+                    <h2>制作実績</h2>
+                    <WorkList works={works} />
+                </section>
 
-            <section className={styles.blogSection}>
-                <h2>制作実績</h2>
-                <WorkList works={works} />
-            </section>
-
-            <section className={styles.blogSection}>
-                <h2>最新のブログ記事</h2>
-                <BlogList blogs={blogs} />
-            </section>
-        </div>
+                <section className={styles.blogSection}>
+                    <h2>最新のブログ記事</h2>
+                    <BlogList blogs={blogs} />
+                </section>
+            </div>
+        </>
     )
 }

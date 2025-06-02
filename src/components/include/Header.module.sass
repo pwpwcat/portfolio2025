@@ -1,2 +1,19 @@
 @use '@/styles/variables' as v
 @use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.header
+  position: fixed
+  z-index: 999
+  width: 100%
+  top: 0
+  left: 0
+  h1
+      font-family: v.$font-title
+      font-size: 2.8rem
+      text-align: center
+      position: relative
+      z-index: 9999
+      transition: color 0.3s ease
+  .logoOpen
+      color: v.$white
