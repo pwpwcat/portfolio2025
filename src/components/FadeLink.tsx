@@ -4,13 +4,15 @@ type Props = {
     to: string
     children: React.ReactNode
     className?: string
+    onClick?: () => void
 }
 
-const FadeLink = ({ to, children, className }: Props) => {
+const FadeLink = ({ to, children, className, onClick }: Props) => {
     const navigate = useNavigate()
 
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault()
+        onClick?.()
         const content = document.querySelector('.content-wrap')
         content?.classList.remove('fadein')
         content?.classList.add('fadeout')

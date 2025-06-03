@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
+import FadeLink from '../components/FadeLink'
 import { Work } from '@/types/microcms'
 import styles from './WorkList.module.sass'
-import { div } from 'three/tsl'
 
 type Props = { works: Work[] }
 
@@ -10,7 +9,10 @@ export default function WorkList({ works }: Props) {
         <ul className={styles.workList}>
             {works.map((work) => (
                 <li key={work.id} className={styles.workItem}>
-                    <Link to={`/work/${work.id}`} className={styles.workLink}>
+                    <FadeLink
+                        to={`/work/${work.id}`}
+                        className={styles.workLink}
+                    >
                         {work.thumb && (
                             <div className={styles.workThumb}>
                                 <img src={work.thumb.url} alt={work.title} />
@@ -31,7 +33,7 @@ export default function WorkList({ works }: Props) {
                                     .replace(/\//g, '.')}
                             </span>
                         </div>
-                    </Link>
+                    </FadeLink>
                 </li>
             ))}
         </ul>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import FadeLink from '../FadeLink'
 import styles from './Button.module.sass'
 
 type Props = {
@@ -9,9 +9,9 @@ type Props = {
 const Button = ({ to, children }: Props) => {
     return (
         <div className={styles.ButtonWrapper}>
-            <Link to={to} className={styles.button}>
+            <FadeLink to={to} className={styles.button}>
                 {children}
-            </Link>
+            </FadeLink>
         </div>
     )
 }
