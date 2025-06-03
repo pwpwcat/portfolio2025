@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
 import { Blog, Work } from '@/types/microcms'
+import { Link } from 'react-router-dom'
 import styles from './index.module.sass'
 import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'
@@ -41,16 +42,20 @@ export default function Home() {
     return (
         <>
             <CanvasContainer />
-            <div className={styles.home + ' fadeIn'}>
-                <h1>ようこそ！</h1>
-                <section className={styles.blogSection}>
-                    <h2>制作実績</h2>
+            <div className={styles.home}>
+                <section className={styles.home__section}>
+                    <h2 className="corner-title">Work</h2>
                     <WorkList works={works} />
+                    <div className={styles.sectionLink}>
+                        <Link to="/work">Vire more</Link>
+                    </div>
                 </section>
-
-                <section className={styles.blogSection}>
-                    <h2>最新のブログ記事</h2>
+                <section className={styles.home__section}>
+                    <h2 className="corner-title">Blog</h2>
                     <BlogList blogs={blogs} />
+                    <div className={styles.sectionLink}>
+                        <Link to="/blog">View more</Link>
+                    </div>
                 </section>
             </div>
         </>

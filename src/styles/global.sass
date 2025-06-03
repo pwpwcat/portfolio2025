@@ -1,0 +1,22 @@
+@use './variables' as v
+@use './mixins' as m
+@import './reset.css'
+
+body
+  color: v.$text-color
+  background-color: v.$bg-color
+  font-family: v.$font-family
+  font-size: v.$font-size-base
+
+a
+  color: v.$pink
+  
+.l-container
+  background: v.$cream
+  padding-top: 80px
+
+.corner-title
+  font-family: v.$font-title
+  font-size: 2rem
+  color: v.$black
+  margin-bottom: v.$spc-md

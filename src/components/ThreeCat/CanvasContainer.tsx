@@ -1,10 +1,18 @@
-// CanvasContainer.tsx
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, useState, useEffect } from 'react'
 import { OrbitControls } from '@react-three/drei'
 import CatModel from './CatModel'
 
 export default function CanvasContainer() {
+    const [blurOn, setBlurOn] = useState(false)
+    useEffect(() => {
+        const onScroll = () => {
+            setBlurOn(window.scrollY > 400)
+        }
+        window.addEventListener('scroll', onScroll)
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
+
     return (
         <div
             style={{
@@ -13,20 +21,30 @@ export default function CanvasContainer() {
                 left: 0,
                 width: '100vw',
                 height: '100vh',
-                backgroundColor: '#F7F5EF',
                 zIndex: 0,
                 pointerEvents: 'none',
             }}
         >
+            <div
+                style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    backdropFilter: blurOn ? 'blur(6px)' : 'blur(0px)',
+                    transition: 'backdrop-filter 0.5s ease',
+                    zIndex: 1,
+                    pointerEvents: 'none',
+                }}
+            />
+
             <Canvas camera={{ position: [0, 1, 5], fov: 50 }}>
                 <ambientLight intensity={3} />
                 <directionalLight position={[2, 2, 5]} />
-
-                {/* 🔽 SuspenseでCatModelを包む */}
                 <Suspense fallback={null}>
                     <AnimatedCat />
                 </Suspense>
-
                 <OrbitControls enableZoom={false} enablePan={false} />
             </Canvas>
         </div>

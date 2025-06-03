@@ -1,0 +1,15 @@
+@use '@/styles/variables' as v
+@use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.contentWrap
+    width: 100%
+    padding: 0 16px
+    max-width: 1000px
+    margin: 0 auto
+    opacity: 0
+    transition: opacity 0.7s ease
+    pointer-events: none
+.loaded
+    opacity: 1
+    pointer-events: auto

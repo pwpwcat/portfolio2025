@@ -1,7 +1,11 @@
+import styles from './Footer.module.sass'
+
 const Footer = () => {
     return (
-        <footer>
-            <h1>footer</h1>
+        <footer className={styles.footer}>
+            <p>
+                &copy; {new Date().getFullYear()} pwpwcat. All rights reserved.
+            </p>
         </footer>
     )
 }

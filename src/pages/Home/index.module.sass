@@ -1,0 +1,22 @@
+@use '@/styles/variables' as v
+@use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.home
+  position: relative
+  z-index: 1
+  padding-top: 100vh
+  &__section
+    margin: v.$spc-xl*2.5 auto
+.sectionLink
+  text-align: right
+  a
+    display: inline-block
+    text-align: right
+    text-decoration: none
+    color: v.$text-color
+    font-size: 14px
+    transition: color 0.3s ease
+    border: 1px solid v.$border-color
+    border-radius: 100vmax
+    padding: v.$spc-sm v.$spc-md

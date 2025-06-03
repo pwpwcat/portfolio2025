@@ -1,13 +1,13 @@
 import { Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 
-const Home = lazy(() => import('@/Home'))
-const About = lazy(() => import('@/About'))
-const Blog = lazy(() => import('@/Blog'))
-const Work = lazy(() => import('@/Work'))
+const Home = lazy(() => import('@/pages/Home'))
+const About = lazy(() => import('@/pages/About'))
+const Blog = lazy(() => import('@/pages/Blog'))
+const Work = lazy(() => import('@/pages/Work'))
 
-import BlogDetail from '@/Blog/BlogDetail'
-import WorkDetail from '@/Work/WorkDetail'
+import BlogDetail from '@/pages/Blog/BlogDetail'
+import WorkDetail from '@/pages/Work/WorkDetail'
 
 const AppRoutes = () => {
     return (

@@ -1,20 +1,32 @@
 import { Link } from 'react-router-dom'
 import { Work } from '@/types/microcms'
+import styles from './WorkList.module.sass'
+import { div } from 'three/tsl'
 
 type Props = { works: Work[] }
 
 export default function WorkList({ works }: Props) {
     return (
-        <ul>
+        <ul className={styles.workList}>
             {works.map((work) => (
-                <li key={work.id}>
-                    <Link to={`/work/${work.id}`}>
+                <li key={work.id} className={styles.workItem}>
+                    <Link to={`/work/${work.id}`} className={styles.workLink}>
                         {work.thumb && (
-                            <img src={work.thumb.url} alt={work.title} />
+                            <div className={styles.workThumb}>
+                                <img src={work.thumb.url} alt={work.title} />
+                            </div>
                         )}
-                        <div>
-                            {work.title}（
-                            {new Date(work.publishedAt).toLocaleDateString()})
+                        <div className={styles.workMeta}>
+                            <span className={styles.workTitle}>
+                                {work.title}
+                            </span>
+                            <span className={styles.workDate}>
+                                （
+                                {new Date(
+                                    work.publishedAt
+                                ).toLocaleDateString()}
+                                ）
+                            </span>
                         </div>
                     </Link>
                 </li>
