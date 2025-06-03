@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from './include/Header'
 import Footer from './include/Footer'
-import styles from './Layout.module.sass'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
     const [loaded, setLoaded] = useState(false)
@@ -16,9 +15,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     return (
         <>
             <Header />
-            <div
-                className={`${styles.contentWrap} ${loaded ? styles.loaded : ''}`}
-            >
+            <div className={`content-wrap ${loaded ? 'loaded' : ''}`}>
                 {children}
                 <Footer />
             </div>

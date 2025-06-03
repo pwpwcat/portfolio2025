@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
 import { Blog, Work } from '@/types/microcms'
-import { Link } from 'react-router-dom'
 import styles from './index.module.sass'
 import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'

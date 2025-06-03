@@ -11,15 +11,13 @@ const FadeLink = ({ to, children, className }: Props) => {
 
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault()
+        const content = document.querySelector('.content-wrap')
+        content?.classList.remove('fadein')
+        content?.classList.add('fadeout')
 
-        // fadein を削除し fadeout を追加
-        document.body.classList.remove('fadein')
-        document.body.classList.add('fadeout')
-
-        // 遷移は 600ms 後
         setTimeout(() => {
             navigate(to)
-        }, 600)
+        }, 500)
     }
 
     return (

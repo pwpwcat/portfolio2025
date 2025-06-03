@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import FadeLink from '@/components/FadeLink'
 import styles from './GlobalNav.module.sass'
 
 type Props = {
@@ -20,24 +20,24 @@ const GlobalNav = ({ isOpen, toggle }: Props) => {
             <nav className={`${styles.nav} ${isOpen ? styles.open : ''}`}>
                 <ul>
                     <li>
-                        <Link to="/" onClick={toggle}>
+                        <FadeLink to="/" onClick={toggle}>
                             Home
-                        </Link>
+                        </FadeLink>
                     </li>
                     <li>
-                        <Link to="/about" onClick={toggle}>
+                        <FadeLink to="/about" onClick={toggle}>
                             About
-                        </Link>
+                        </FadeLink>
                     </li>
                     <li>
-                        <Link to="/blog" onClick={toggle}>
+                        <FadeLink to="/blog" onClick={toggle}>
                             Blog
-                        </Link>
+                        </FadeLink>
                     </li>
                     <li>
-                        <Link to="/work" onClick={toggle}>
+                        <FadeLink to="/work" onClick={toggle}>
                             Work
-                        </Link>
+                        </FadeLink>
                     </li>
                 </ul>
             </nav>

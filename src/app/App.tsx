@@ -9,15 +9,24 @@ const ScrollHandler = () => {
     const location = useLocation()
 
     useEffect(() => {
-        // 遷移直後に fadeout を外し、fadein を付与
-        document.body.classList.remove('fadeout')
-        document.body.classList.add('fadein')
+        const content = document.querySelector('.content-wrap')
+        if (!content) return
 
-        const timer = setTimeout(() => {
-            document.body.classList.remove('fadein')
-        }, 1000)
+        // ここで遅延付きで fadein を追加
+        const delayTimer = setTimeout(() => {
+            content.classList.remove('fadeout')
+            content.classList.add('fadein')
 
-        return () => clearTimeout(timer)
+            // fadeinを一定時間後に削除
+            const clearTimer = setTimeout(() => {
+                content.classList.remove('fadein')
+            }, 1000)
+
+            // クリーンアップで二重 clear
+            return () => clearTimeout(clearTimer)
+        }, 500) // ← この delay を調整できます（300ms など）
+
+        return () => clearTimeout(delayTimer)
     }, [location.pathname])
 
     return null
