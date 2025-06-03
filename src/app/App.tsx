@@ -1,9 +1,29 @@
-// app/App.tsx
 import { useEffect } from 'react'
 import { BrowserRouter as Router, useLocation } from 'react-router-dom'
 import Layout from '@/components/Layout'
 import AppRoutes from './AppRoutes'
 import '@/styles/global.sass'
+
+const BodyClassHandler = () => {
+    const location = useLocation()
+
+    useEffect(() => {
+        // ページ名の抽出
+        const path = location.pathname.split('/')[1] || 'home'
+
+        // クラスのリセット
+        document.body.classList.remove('home', 'about', 'blog', 'work')
+
+        // 該当ページ名を追加
+        document.body.classList.add(path)
+
+        return () => {
+            document.body.classList.remove(path)
+        }
+    }, [location.pathname])
+
+    return null
+}
 
 const ScrollHandler = () => {
     const location = useLocation()
@@ -35,6 +55,7 @@ const ScrollHandler = () => {
 const App = () => {
     return (
         <Router>
+            <BodyClassHandler />
             <ScrollHandler />
             <Layout>
                 <AppRoutes />

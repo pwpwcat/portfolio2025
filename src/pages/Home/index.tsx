@@ -4,7 +4,6 @@ import { Blog, Work } from '@/types/microcms'
 import styles from './index.module.sass'
 import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'
-import CanvasContainer from '@/components/ThreeCat/CanvasContainer'
 import Button from '@/components/parts/Button'
 import FadeLink from '@/components/FadeLink'
 
@@ -12,7 +11,6 @@ export default function Home() {
     const [blogs, setBlogs] = useState<Blog[]>([])
     const [works, setWorks] = useState<Work[]>([])
     const [showAbout, setShowAbout] = useState(true)
-    const [lastScrollY, setLastScrollY] = useState(0)
 
     // ブログと制作実績を取得
     useEffect(() => {
@@ -61,7 +59,6 @@ export default function Home() {
 
     return (
         <>
-            <CanvasContainer />
             <div
                 className={`${styles.aboutMe} ${
                     showAbout ? styles.visible : styles.hidden

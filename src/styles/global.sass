@@ -24,6 +24,8 @@ a
     opacity: 0
     transition: opacity 0.7s ease
     pointer-events: none
+    position: relative
+    z-index: 2
 .loaded
     opacity: 1
     pointer-events: auto
@@ -47,3 +49,7 @@ a
     opacity: 0
   to
     opacity: 1
+
+.home
+  .home-link
+    pointer-events: none

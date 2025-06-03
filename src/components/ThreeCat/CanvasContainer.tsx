@@ -1,17 +1,30 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Suspense, useRef, useState, useEffect } from 'react'
 import { OrbitControls } from '@react-three/drei'
+import { useLocation } from 'react-router-dom'
 import CatModel from './CatModel'
 
 export default function CanvasContainer() {
     const [blurOn, setBlurOn] = useState(false)
+    const location = useLocation()
+
     useEffect(() => {
-        const onScroll = () => {
-            setBlurOn(window.scrollY > 400)
+        const isTopOrAbout =
+            location.pathname === '/' || location.pathname === '/about'
+
+        if (isTopOrAbout) {
+            const onScroll = () => {
+                setBlurOn(window.scrollY > 400)
+            }
+            window.addEventListener('scroll', onScroll)
+            onScroll() // 初回チェック
+            return () => window.removeEventListener('scroll', onScroll)
+        } else {
+            // TOP/ABOUT 以外は常にぼかす
+            setBlurOn(true)
+            return () => {}
         }
-        window.addEventListener('scroll', onScroll)
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [])
+    }, [location.pathname])
 
     return (
         <div
@@ -62,16 +75,14 @@ function AnimatedCat() {
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime()
 
-        // スクロール速度の検出
         const currentScroll = window.scrollY
         const deltaScroll = currentScroll - lastScrollY.current
         lastScrollY.current = currentScroll
 
-        // スクロール速度を記録（減衰させて滑らかに）
-        velocity.current *= 0.93 // 減衰をやや緩め
-        velocity.current += deltaScroll * 0.0007 // 加速（調整可）
+        velocity.current *= 0.93
+        velocity.current += deltaScroll * 0.0007
 
-        const spinSpeed = 0.5 + velocity.current // 基本回転 + スクロール速度
+        const spinSpeed = 0.5 + velocity.current
 
         if (ref.current) {
             ref.current.rotation.y = t * spinSpeed

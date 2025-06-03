@@ -19,25 +19,19 @@ const GlobalNav = ({ isOpen, toggle }: Props) => {
 
             <nav className={`${styles.nav} ${isOpen ? styles.open : ''}`}>
                 <ul>
-                    <li>
-                        <FadeLink to="/" onClick={toggle}>
+                    <li onClick={toggle}>
+                        <FadeLink to="/" className="home-link">
                             Home
                         </FadeLink>
                     </li>
-                    <li>
-                        <FadeLink to="/about" onClick={toggle}>
-                            About
-                        </FadeLink>
+                    <li onClick={toggle}>
+                        <FadeLink to="/about">About</FadeLink>
                     </li>
-                    <li>
-                        <FadeLink to="/blog" onClick={toggle}>
-                            Blog
-                        </FadeLink>
+                    <li onClick={toggle}>
+                        <FadeLink to="/blog">Blog</FadeLink>
                     </li>
-                    <li>
-                        <FadeLink to="/work" onClick={toggle}>
-                            Work
-                        </FadeLink>
+                    <li onClick={toggle}>
+                        <FadeLink to="/work">Work</FadeLink>
                     </li>
                 </ul>
             </nav>

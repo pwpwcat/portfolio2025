@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Header from './include/Header'
 import Footer from './include/Footer'
+import CanvasContainer from './ThreeCat/CanvasContainer'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
     const [loaded, setLoaded] = useState(false)
@@ -14,6 +15,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
     return (
         <>
+            <CanvasContainer />
             <Header />
             <div className={`content-wrap ${loaded ? 'loaded' : ''}`}>
                 {children}
