@@ -7,6 +7,7 @@ import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'
 import CanvasContainer from '@/components/ThreeCat/CanvasContainer'
 import Button from '@/components/parts/Button'
+import FadeLink from '@/components/FadeLink'
 
 export default function Home() {
     const [blogs, setBlogs] = useState<Blog[]>([])
@@ -67,7 +68,9 @@ export default function Home() {
                     showAbout ? styles.visible : styles.hidden
                 }`}
             >
-                <Link to="/about">About Me</Link>
+                <FadeLink to="/about" className="button">
+                    About Me
+                </FadeLink>
             </div>
             <div className={styles.home}>
                 <section className={styles.home__section}>

@@ -21,3 +21,17 @@ a
   font-size: 2rem
   color: v.$black
   margin-bottom: v.$spc-md
+
+.fadeout
+  opacity: 0
+  transition: opacity 0.6s ease
+
+.fadein
+  opacity: 1
+  animation: fadeIn 1s ease forwards
+
+@keyframes fadeIn
+  from
+    opacity: 0
+  to
+    opacity: 1
