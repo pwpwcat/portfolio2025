@@ -11,7 +11,13 @@ export default function BlogList({ blogs }: Props) {
                 <li key={blog.id} className={styles.blogItem}>
                     <Link to={`/blog/${blog.id}`} className={styles.blogLink}>
                         <span className={styles.blogDate}>
-                            {new Date(blog.publishedAt).toLocaleDateString()}
+                            {new Date(blog.publishedAt)
+                                .toLocaleDateString('ja-JP', {
+                                    year: 'numeric',
+                                    month: '2-digit',
+                                    day: '2-digit',
+                                })
+                                .replace(/\//g, '.')}
                         </span>
                         <span className={styles.blogTitle}>{blog.title}</span>
                     </Link>

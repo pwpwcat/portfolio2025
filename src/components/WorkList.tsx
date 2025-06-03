@@ -21,11 +21,14 @@ export default function WorkList({ works }: Props) {
                                 {work.title}
                             </span>
                             <span className={styles.workDate}>
-                                （
-                                {new Date(
-                                    work.publishedAt
-                                ).toLocaleDateString()}
-                                ）
+                                ｜
+                                {new Date(work.publishedAt)
+                                    .toLocaleDateString('ja-JP', {
+                                        year: 'numeric',
+                                        month: '2-digit',
+                                        day: '2-digit',
+                                    })
+                                    .replace(/\//g, '.')}
                             </span>
                         </div>
                     </Link>
