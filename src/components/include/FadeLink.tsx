@@ -9,7 +9,7 @@ type Props = {
 
 const FadeLink = ({ to, children, className }: Props) => {
     const navigate = useNavigate()
-    const [isFading, setIsFading] = useState(false)
+    const [, setIsFading] = useState(false)
 
     const handleClick = (e: React.MouseEvent) => {
         e.preventDefault()

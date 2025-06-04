@@ -24,13 +24,14 @@ export default function WorkList({ works }: Props) {
                             </span>
                             <span className={styles.workDate}>
                                 ｜
-                                {new Date(work.publishedAt)
-                                    .toLocaleDateString('ja-JP', {
-                                        year: 'numeric',
-                                        month: '2-digit',
-                                        day: '2-digit',
-                                    })
-                                    .replace(/\//g, '.')}
+                                {work.publishedAt &&
+                                    new Date(work.publishedAt)
+                                        .toLocaleDateString('ja-JP', {
+                                            year: 'numeric',
+                                            month: '2-digit',
+                                            day: '2-digit',
+                                        })
+                                        .replace(/\//g, '.')}
                             </span>
                         </div>
                     </FadeLink>
