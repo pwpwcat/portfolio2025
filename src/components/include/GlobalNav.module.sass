@@ -11,29 +11,40 @@
   gap: 6px
   background: none
   border: none
-  padding: 18px 12px
-  cursor: pointer
-  position: fixed
-  bottom: 8px
-  right: 8px
-  background: v.$white
+  width: 36px
+  height: 36px
+  background: v.$border-color
   border: 3px solid v.$border-color
-  border-radius: 12px
-  z-index: 30
-
+  cursor: pointer
+  border-radius: 100vmax
+  position: relative
+  top: 4px
+  z-index: 99
   span
     width: 28px
     height: 3px
-    background-color: v.$border-color
+    background-color: v.$cream
     border-radius: 100vmax
     transition: transform 0.4s ease, opacity 0.8s ease
-
+    &:nth-child(1)
+      position: relative
+      top: 9px
+      left: 8px
+    &:nth-child(2)
+      position: relative
+      top: 8px
+      left: -5px
   &.open
-    span:nth-child(1)
-      transform: rotate(45deg) translate(4px, 4px)
-
-    span:nth-child(2)
-      transform: rotate(-45deg) translate(4px, -4px)
+    span
+      width: 14px
+      &:nth-child(1)
+        transform: rotate(45deg)
+        top: 12px
+        left: 15px
+      &:nth-child(2)
+        transform: rotate(-45deg)
+        top: 3px
+        left: 1px
 
 .nav
   position: fixed

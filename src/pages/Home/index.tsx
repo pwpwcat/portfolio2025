@@ -65,7 +65,7 @@ export default function Home() {
                 }`}
             >
                 <FadeLink to="/about" className="button">
-                    About Me
+                    About Me !
                 </FadeLink>
             </div>
             <div className={styles.home}>
