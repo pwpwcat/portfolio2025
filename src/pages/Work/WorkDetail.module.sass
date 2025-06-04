@@ -1,0 +1,22 @@
+@use '@/styles/variables' as v
+@use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.workDetail
+    margin: v.$spc-lg 0
+    &__title
+        font-size: 17px
+        font-weight: 700
+    &__date
+        font-size: 14px
+        margin: v.$spc-sm 0 v.$spc-sm/2
+    &__link
+        font-size: 14px
+    &__header
+        margin-bottom: v.$spc-lg
+    &__thumb
+        border-radius: v.$radius
+        overflow: hidden
+        margin-bottom: v.$spc-md
+    &__content
+        margin-bottom: v.$spc-lg

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
+import styles from './index.module.sass'
 import BlogList from '@/components/BlogList'
 
 type Blog = { id: string; title: string; publishedAt: string }
@@ -19,8 +20,8 @@ export default function loadBlogs() {
     }, [])
 
     return (
-        <div>
-            <h1>Blog</h1>
+        <div className={styles.blog}>
+            <h2 className={`corner-title ${styles['corner-title']}`}>Blog</h2>
             <BlogList blogs={blogs} />
         </div>
     )

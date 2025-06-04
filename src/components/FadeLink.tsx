@@ -1,3 +1,4 @@
+// components/FadeLink.tsx
 import { useNavigate } from 'react-router-dom'
 
 type Props = {
@@ -11,8 +12,15 @@ const FadeLink = ({ to, children, className, onClick }: Props) => {
     const navigate = useNavigate()
 
     const handleClick = (e: React.MouseEvent) => {
-        e.preventDefault()
         onClick?.()
+
+        if (to.startsWith('#')) {
+            // ✅ アンカーリンクの場合は fade 処理をスキップし、デフォルト動作に任せる
+            return
+        }
+
+        e.preventDefault()
+
         const content = document.querySelector('.content-wrap')
         content?.classList.remove('fadein')
         content?.classList.add('fadeout')

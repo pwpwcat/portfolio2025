@@ -5,12 +5,13 @@ import styles from './index.module.sass'
 import WorkList from '@/components/WorkList'
 import BlogList from '@/components/BlogList'
 import Button from '@/components/parts/Button'
-import FadeLink from '@/components/FadeLink'
+import Fukidashi from '@/components/parts/Fukidashi'
+import ScrollDownButton from '@/components/parts/ScrollDownButton'
 
 export default function Home() {
     const [blogs, setBlogs] = useState<Blog[]>([])
     const [works, setWorks] = useState<Work[]>([])
-    const [showAbout, setShowAbout] = useState(true)
+    const [showScrollButton, setShowScrollButton] = useState(false)
 
     // ブログと制作実績を取得
     useEffect(() => {
@@ -41,43 +42,24 @@ export default function Home() {
         loadWorks()
     }, [])
 
-    // スクロール時の処理
-    useEffect(() => {
-        const handleScroll = () => {
-            const currentY = window.scrollY
-
-            if (currentY > 300) {
-                setShowAbout(false) // 100pxより下 → 非表示
-            } else {
-                setShowAbout(true) // 100px以下 → 表示
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
-
     return (
         <>
-            <div
-                className={`${styles.aboutMe} ${
-                    showAbout ? styles.visible : styles.hidden
-                }`}
-            >
-                <FadeLink to="/about" className="button">
-                    About Me !
-                </FadeLink>
-            </div>
-            <div className={styles.home}>
+            <Fukidashi
+                to="/about"
+                label="About Me!"
+                onFinished={() => setShowScrollButton(true)}
+            />
+            {showScrollButton && <ScrollDownButton targetId="home" />}
+            <div className={styles.home} id="home">
                 <section className={styles.home__section}>
                     <h2 className="corner-title">Work</h2>
                     <WorkList works={works} />
-                    <Button to="/work">View more</Button>
+                    <Button to="/work">View more&nbsp; −</Button>
                 </section>
                 <section className={styles.home__section}>
                     <h2 className="corner-title">Blog</h2>
                     <BlogList blogs={blogs} />
-                    <Button to="/blog">View more</Button>
+                    <Button to="/blog">View more&nbsp; −</Button>
                 </section>
             </div>
         </>

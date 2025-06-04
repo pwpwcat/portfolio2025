@@ -2,6 +2,8 @@ import { useParams, Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { client } from '@/lib/microcmsClient'
 import { Work } from '@/types/microcms'
+import styles from './WorkDetail.module.sass'
+import Button from '@/components/parts/Button'
 
 export default function WorkDetail() {
     const { id } = useParams<{ id: string }>()
@@ -26,56 +28,44 @@ export default function WorkDetail() {
     if (!work) return <p>Loading...</p>
 
     return (
-        <div>
-            <div>
-                <h1>
-                    {work.title}
-                    <span>
-                        制作年月：
-                        {work.date &&
-                            new Date(work.date).toLocaleDateString('ja-JP', {
+        <div className={styles.workDetail}>
+            <div className={styles.workDetail__header}>
+                <h2 className={styles.workDetail__title}>{work.title}</h2>
+                <p className={styles.workDetail__date}>
+                    制作年月｜
+                    {work.date &&
+                        new Date(work.date)
+                            .toLocaleDateString('ja-JP', {
                                 year: 'numeric',
                                 month: '2-digit',
-                            })}
-                        {work.link && (
-                            <a
-                                href={work.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {work.link}
-                            </a>
-                        )}
-                    </span>
-                </h1>
+                            })
+                            .replace(/\//g, '.')}
+                </p>
+                {work.link && (
+                    <a
+                        className={styles.workDetail__link}
+                        href={work.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {work.link}
+                    </a>
+                )}
             </div>
 
             {work.thumb?.url && (
-                <div>
+                <div className={styles.workDetail__thumb}>
                     <img src={work.thumb.url} alt={work.title} />
                 </div>
             )}
 
-            <div>
+            <div className={styles.workDetail__content}>
                 <div dangerouslySetInnerHTML={{ __html: work.body || '' }} />
             </div>
 
-            <Link to="/work">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="1.5"
-                    stroke="currentColor"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
-                    />
-                </svg>
-                実績一覧へ
-            </Link>
+            <Button to="/work" align="center">
+                −&nbsp;Work List
+            </Button>
         </div>
     )
 }

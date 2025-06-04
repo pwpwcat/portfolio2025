@@ -70,7 +70,7 @@ function AnimatedCat() {
     const velocity = useRef(0)
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
-    const scale = isMobile ? 0.04 : 0.06
+    const scale = isMobile ? 0.04 : 0.05
 
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime()

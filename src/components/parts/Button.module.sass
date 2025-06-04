@@ -3,10 +3,15 @@
 @import '@/styles/reset.css'
 
 .ButtonWrapper
-  text-align: right
+  &.left
+    text-align: left
+  &.center
+    text-align: center
+  &.right
+    text-align: right
+
   a
     display: inline-block
-    text-align: right
     text-decoration: none
     color: v.$text-color
     font-size: 14px
@@ -14,6 +19,7 @@
     border: 1px solid v.$border-color
     border-radius: 100vmax
     padding: v.$spc-sm v.$spc-md
+
     &:hover
-        background-color: v.$border-color
-        color: v.$cream
+      background-color: v.$border-color
+      color: v.$cream

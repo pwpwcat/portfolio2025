@@ -1,0 +1,55 @@
+@use '@/styles/variables' as v
+@use '@/styles/mixins' as m
+@import '@/styles/reset.css'
+
+.blogDetail
+    margin: v.$spc-lg 0
+    &__title
+        font-size: 17px
+        font-weight: 700
+    &__date
+        margin: v.$spc-sm 0 v.$spc-md 
+        font-size: 12px
+        text-align: left
+    &__header
+        margin-bottom: v.$spc-lg
+    &__content
+        padding: 24px 16px
+        margin-bottom: v.$spc-lg
+        background-color: rgba(247, 245, 239, 0.8)
+        border-radius: v.$radius
+        border: 2px solid v.$border-color
+        @include m.media(sm)
+            padding: 32px 24px
+        p,a,li,span
+            line-height: 2
+            font-size: 14px
+        pre, code
+            border-radius: v.$radius
+        pre
+            box-shadow: 0 0px 4px #c1b0b0
+            margin: 16px 0
+        code
+            white-space: pre-wrap
+            font-size: 12px
+            padding: v.$spc-lg
+        a
+            padding-right: 20px
+            border-bottom: 1px solid v.$border-color
+            position: relative
+            display: inline-block
+            &::before
+                content: ''
+                position: absolute
+                top: 50%
+                right: 0
+                transform: translateY(-50%)
+                display: block
+                width: 15px
+                height: 15px
+                background-size: contain
+                background-repeat: no-repeat
+                background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPjxzdmcgd2lkdGg9IjgwMHB4IiBoZWlnaHQ9IjgwMHB4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE1LjE5NyAzLjM1NDYyQzE2Ljg3MDMgMS42NzQ4MyAxOS40NDc2IDEuNTM4NjUgMjAuOTUzNiAzLjA1MDQ2QzIyLjQ1OTYgNC41NjIyOCAyMi4zMjM5IDcuMTQ5NTYgMjAuNjUwNiA4LjgyOTM1TDE4LjIyNjggMTEuMjYyNk0xMC4wNDY0IDE0QzguNTQwNDQgMTIuNDg4MiA4LjY3NjA5IDkuOTAwODcgMTAuMzQ5NCA4LjIyMTA4TDEyLjUgNi4wNjIxMiIgc3Ryb2tlPSIjMUMyNzRDIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEzLjk1MzYgMTBDMTUuNDU5NiAxMS41MTE4IDE1LjMyMzkgMTQuMDk5MSAxMy42NTA2IDE1Ljc3ODlMMTEuMjI2OCAxOC4yMTIxTDguODAyOTkgMjAuNjQ1NEM3LjEyOTY5IDIyLjMyNTIgNC41NTIzNyAyMi40NjEzIDMuMDQ2NDAgMjAuOTQ5NUMxLjU0MDQzIDE5LjQzNzcgMS42NzYwOSAxNi44NTA0IDMuMzQ5MzkgMTUuMTcwNkw1Ljc3MzIzIDEyLjczNzMiIHN0cm9rZT0iIzFDMjc0QyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==")
+    
+
+        
