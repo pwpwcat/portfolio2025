@@ -7,9 +7,9 @@
     "compilerOptions": {
         "types": ["vite/client"],
         "noEmit": true,
-        "baseUrl": "./src",
+        "baseUrl": ".",
         "paths": {
-            "@/*": ["*"]
+            "@/*": ["src/*"]
         }
     }
 }
