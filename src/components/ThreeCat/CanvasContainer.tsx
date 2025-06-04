@@ -3,6 +3,7 @@ import { Suspense, useRef, useState, useEffect } from 'react'
 import { OrbitControls } from '@react-three/drei'
 import { useLocation } from 'react-router-dom'
 import CatModel from './CatModel'
+import { Group } from 'three'
 
 export default function CanvasContainer() {
     const [blurOn, setBlurOn] = useState(false)
@@ -65,7 +66,7 @@ export default function CanvasContainer() {
 }
 
 function AnimatedCat() {
-    const ref = useRef<any>()
+    const ref = useRef<Group>(null)
     const lastScrollY = useRef(0)
     const velocity = useRef(0)
 
