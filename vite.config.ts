@@ -1,20 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+// @ts-ignore
 import eslint from 'vite-plugin-eslint'
-import path from 'path'
-import { fileURLToPath } from 'url'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
-    plugins: [react(), eslint()],
-    resolve: {
-        alias: {
-            '@': path.resolve(__dirname, 'src'),
-            styles: path.resolve(__dirname, 'src/styles'),
-        },
-    },
+    plugins: [
+        react(),
+        process.env.NODE_ENV !== 'production' && eslint(),
+        tsconfigPaths(),
+    ].filter(Boolean),
     css: {
         preprocessorOptions: {
             sass: {
