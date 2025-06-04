@@ -1,4 +1,9 @@
-export type Blog = { id: string; title: string; publishedAt: string: body?: string }
+export type Blog = {
+    id: string
+    title: string
+    publishedAt: string
+    body?: string
+}
 
 export type Work = {
     id: string
