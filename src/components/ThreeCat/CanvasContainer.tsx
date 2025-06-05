@@ -67,26 +67,14 @@ export default function CanvasContainer() {
 
 function AnimatedCat() {
     const ref = useRef<Group>(null)
-    const lastScrollY = useRef(0)
-    const velocity = useRef(0)
 
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
     const scale = isMobile ? 0.04 : 0.05
 
     useFrame(({ clock }) => {
         const t = clock.getElapsedTime()
-
-        const currentScroll = window.scrollY
-        const deltaScroll = currentScroll - lastScrollY.current
-        lastScrollY.current = currentScroll
-
-        velocity.current *= 0.93
-        velocity.current += deltaScroll * 0.0007
-
-        const spinSpeed = 0.5 + velocity.current
-
         if (ref.current) {
-            ref.current.rotation.y = t * spinSpeed
+            ref.current.rotation.y = t * 0.5
         }
     })
 
