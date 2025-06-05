@@ -46,7 +46,7 @@ export default function Home() {
         <>
             <Fukidashi
                 to="/about"
-                label="About Me!"
+                label="About Me!&nbsp;&nbsp;−"
                 onFinished={() => setShowScrollButton(true)}
             />
             {showScrollButton && <ScrollDownButton targetId="home" />}

@@ -4,16 +4,16 @@
 
 .scrollDown
   position: absolute
-  top: 86vh
+  top: 78vh
   left: 16px
   font-size: 2rem
   background: none
   border: none
-  cursor: pointer
   animation: fadein 0.6s ease-in
   z-index: 10
   transition: opacity 0.4s ease
   @include m.media(sm)
+    top: 86vh
     left: 50%
     transform: translateX(-50%)
   &::before

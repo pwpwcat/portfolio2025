@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Header from './include/Header'
 import Footer from './include/Footer'
 import CanvasContainer from './ThreeCat/CanvasContainer'
-import { motion, AnimatePresence } from 'framer-motion'
 import Fukidashi from './parts/Fukidashi'
 
 const Layout = ({ children }: { children: React.ReactNode }) => {

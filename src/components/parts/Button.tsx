@@ -11,7 +11,7 @@ const Button = ({ to, children, align = 'right' }: Props) => {
     return (
         <div className={`${styles.ButtonWrapper} ${styles[align]}`}>
             <FadeLink to={to} className={styles.button}>
-                {children}
+                <span>{children}</span>
             </FadeLink>
         </div>
     )
