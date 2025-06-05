@@ -3,6 +3,7 @@ import { BrowserRouter as Router, useLocation } from 'react-router-dom'
 import Layout from '@/components/Layout'
 import AppRoutes from './AppRoutes'
 import '@/styles/global.sass'
+import ScrollToTop from '@/components/utility/ScrollToTop'
 
 const BodyClassHandler = () => {
     const location = useLocation()
@@ -55,6 +56,7 @@ const ScrollHandler = () => {
 const App = () => {
     return (
         <Router>
+            <ScrollToTop />
             <BodyClassHandler />
             <ScrollHandler />
             <Layout>

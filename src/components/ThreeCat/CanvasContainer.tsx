@@ -47,7 +47,10 @@ export default function CanvasContainer() {
                     width: '100%',
                     height: '100%',
                     backdropFilter: blurOn ? 'blur(6px)' : 'blur(0px)',
-                    transition: 'backdrop-filter 0.5s ease',
+                    backgroundColor: blurOn
+                        ? 'rgba(247, 245, 239, 0.5)'
+                        : 'transparent',
+                    transition: 'all 0.5s ease',
                     zIndex: 1,
                     pointerEvents: 'none',
                 }}

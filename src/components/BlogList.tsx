@@ -5,6 +5,14 @@ import styles from './BlogList.module.sass'
 type Props = { blogs: Blog[] }
 
 export default function BlogList({ blogs }: Props) {
+    const isNew = (publishedAt: string) => {
+        const now = new Date()
+        const publishedDate = new Date(publishedAt)
+        const diffTime = now.getTime() - publishedDate.getTime()
+        const diffDays = diffTime / (1000 * 60 * 60 * 24)
+        return diffDays <= 7
+    }
+
     return (
         <ul className={styles.blogList}>
             {blogs.map((blog) => (
@@ -22,7 +30,12 @@ export default function BlogList({ blogs }: Props) {
                                 })
                                 .replace(/\//g, '.')}
                         </span>
-                        <span className={styles.blogTitle}>{blog.title}</span>
+                        <span className={styles.blogTitle}>
+                            {blog.title}
+                            {isNew(blog.publishedAt) && (
+                                <span className={styles.newDot} />
+                            )}
+                        </span>
                     </FadeLink>
                 </li>
             ))}
