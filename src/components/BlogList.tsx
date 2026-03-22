@@ -13,9 +13,13 @@ export default function BlogList({ blogs }: Props) {
         return diffDays <= 7
     }
 
+    const sortedBlogs = [...blogs].sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    )
+
     return (
         <ul className={styles.blogList}>
-            {blogs.map((blog) => (
+            {sortedBlogs.map((blog) => (
                 <li key={blog.id} className={styles.blogItem}>
                     <FadeLink
                         to={`/blog/${blog.id}`}
